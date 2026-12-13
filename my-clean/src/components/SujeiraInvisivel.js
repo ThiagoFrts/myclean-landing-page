@@ -91,7 +91,6 @@ export function Scrolly() {
                     </div>` : html`<div>
                     <div className="lupa"><${Amostra} indice=${ativo} key=${ativo}/><span aria-hidden="true">0${ativo+1} / 04</span></div>
                     <div className="assunto" key=${titulo}><h3>${titulo}</h3><p>${texto}</p></div>
-                    <small>Ampliação ilustrativa, sem valor científico.</small>
                   </div>`}
                 </div>
             </div>

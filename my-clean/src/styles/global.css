@@ -241,25 +241,54 @@ nav a:not(.btn):hover::after {
 
 @media(max-width:860px) {
     nav.d {
-        position: fixed;
-        inset: 0;
+        position: absolute;
+        top: 100%;
+        right: 4vw;
+        width: min(300px, 90vw);
+        max-height: calc(100dvh - 96px);
+        overflow-y: auto;
+        padding: 14px;
+        border-radius: 16px;
+        box-shadow: 0 14px 36px rgba(8, 38, 94, .22);
         background: var(--n);
         flex-direction: column;
-        justify-content: center;
-        gap: 26px;
-        transform: translateY(-100%);
-        transition: transform .5s cubic-bezier(.7, 0, .2, 1);
+        align-items: stretch;
+        gap: 2px;
+        opacity: 0;
+        transform: translateY(-10px);
+        transition: transform .22s ease, opacity .22s, visibility .22s;
         visibility: hidden
     }
 
     nav.d.op {
+        opacity: 1;
         transform: none;
         visibility: visible
     }
 
+    nav.d a {
+        flex-shrink: 0
+    }
+
     nav.d a:not(.btn) {
         color: #fff;
-        font: 700 34px Manrope
+        font: 700 17px/24px Manrope, sans-serif;
+        padding: 10px 14px;
+        border-radius: 8px
+    }
+
+    nav.d a:not(.btn)::after {
+        display: none
+    }
+
+    nav.d a:not(.btn):is(:hover, :focus-visible) {
+        background: #ffffff18
+    }
+
+    nav.d .btn {
+        margin-top: 10px;
+        justify-content: center;
+        padding: 14px 10px
     }
 
     .bg {
@@ -267,8 +296,9 @@ nav a:not(.btn):hover::after {
         z-index: 60
     }
 
-    .bg.op i {
-        background: #fff
+    .bg.op {
+        background: var(--s);
+        border-radius: 50%
     }
 
     .bg.op i:first-child {
