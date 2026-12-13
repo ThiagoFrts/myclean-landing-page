@@ -1,3 +1,4 @@
+import {analytics} from '../lib/analytics.js';
 import {useState} from 'react';
 import {html} from '../lib/html.js';
 import {Star} from './ui/Star.js';
@@ -64,7 +65,7 @@ export function Scrolly() {
                         ${!resultado && pontos.map(([left,top],i)=>html`
                             <button key=${i} type="button" style=${{left:left+'%',top:top+'%'}}
                                 aria-label=${'0'+(i+1)+' — '+TOP[i][0]} aria-pressed=${ativo===i}
-                                aria-controls="sujeira-detalhe" onFocus=${()=>selecionar(i)} onClick=${()=>selecionar(i)}>
+                                aria-controls="sujeira-detalhe" onFocus=${()=>selecionar(i)} onClick=${()=>{selecionar(i);analytics.hotspot(i+1)}}>
                                 <span>0${i+1}</span>
                             </button>`)}
                     </div>
@@ -73,7 +74,7 @@ export function Scrolly() {
                 <div className="comparar">
                     <strong>${resultado ? 'Depois' : 'Antes'}</strong>
                     <button type="button" className="btn wh" aria-controls="sujeira-fotos sujeira-detalhe"
-                        onClick=${()=>mostrarResultado(!resultado)}>${resultado ? 'Voltar ao antes' : 'Ver resultado'}</button>
+                        onClick=${()=>{if(!resultado)analytics.result();mostrarResultado(!resultado)}}>${resultado ? 'Voltar ao antes' : 'Ver resultado'}</button>
                 </div>
               </div>
                 <div className="detalhe" id="sujeira-detalhe" aria-live="polite" aria-atomic="true">

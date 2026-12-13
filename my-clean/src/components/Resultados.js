@@ -14,7 +14,7 @@ export function Resultados(){
  <p style=${{maxWidth:520,marginTop:24}}>Fotos reais de atendimentos da My Clean, sem edição. Escolha como comparar: deslizando, lado a lado ou alternando as fotos.</p>
  <div class="gf" role="group" aria-label="Filtrar resultados por categoria">${CATEGORIAS.map(c=>html`<button key=${c} aria-pressed=${cat===c} onClick=${()=>{setCat(c);setAll(false)}}>${c}<sup aria-hidden="true">${cnt(c)}</sup></button>`)}</div>
  <p class="sr" aria-live="polite">Exibindo ${list.length} resultados</p>
- <div class="gal" key=${cat}>${list.map((r,i)=>html`<article class="gi" key=${r.id} style=${{animationDelay:(i%3)*90+'ms'}}><${Compare} a=${r.antes} b=${r.depois} alt=${r.alt} modo=${r.modo}/>
+ <div class="gal" key=${cat}>${list.map((r,i)=>html`<article class="gi" key=${r.id} style=${{animationDelay:(i%3)*90+'ms'}}><${Compare} resultId=${r.id} a=${r.antes} b=${r.depois} alt=${r.alt} modo=${r.modo}/>
  <div class="gc"><small>${r.cat}${r.destaque?' · Destaque':''}</small><h3>${r.titulo}</h3><p>${r.desc}</p></div></article>`)}</div>
  ${todos&&RES.length>list.length||todos&&all?html`<div class="more"><button class="btn gh" aria-expanded=${all} onClick=${()=>setAll(!all)}>${all?'Mostrar menos':'Ver mais transformações'} <${Star}/></button></div>`:null}
  </div></section>`}
