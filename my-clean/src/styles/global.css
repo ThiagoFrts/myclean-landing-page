@@ -1872,9 +1872,24 @@ footer a:hover {
 }
 
 .cookies > button {
+    background: transparent;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
     color: inherit;
-    text-decoration: underline;
     font: inherit;
+    text-decoration: underline;
+    text-decoration-color: #cfe0ff80;
+    text-underline-offset: 3px;
+}
+.cookies > button:is(:hover, :focus-visible) {
+    color: #fff;
+    text-decoration-color: currentColor;
+}
+.cookies > button:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 4px;
+    border-radius: 2px;
 }
 .cookies aside {
     position: fixed;
